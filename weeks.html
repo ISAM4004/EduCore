@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduCore - Weeks</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="navbar">
+        <a class="brand" href="./course.html"><span class="arrow">←</span>EduCore</a>
+        <h2 id="courseTitle">Course Name</h2>
+    </div>
+    <div class="container">
+        <div class="week-nav">
+            <a class="week-btn" href="course.html">← Back to courses</a>
+        </div>
+        <div id="weeksContainer" class="weeks-list">
+            <!-- Week buttons must be generated here by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const course = urlParams.get('course');
+
+        const courseNames = {
+            'BIT213': 'WEB DEVELOPMENT BIT213',
+            'COM211': 'OBJECT ORIENTED PROJECTS COM211',
+            'BIT214': 'COMPUTER NETWORK BIT214',
+            'BIT212': 'SYSTEM ANALYSIS AND DESIGN BIT212',
+            'BIT215': 'DATABASE DEVELOPMENT BIT215',
+            'BBA214': 'ENTREPRENEURSHIP AND SMALL BUSINESS BBA214'
+        };
+
+        const courseTitle = document.getElementById('courseTitle');
+        const weeksContainer = document.getElementById('weeksContainer');
+
+        if (course && courseNames[course]) {
+            courseTitle.textContent = courseNames[course];
+            for (let i = 1; i <= 12; i++) {
+                const weekDiv = document.createElement('div');
+                weekDiv.className = 'week';
+                weekDiv.textContent = `Week ${i}`;
+                weekDiv.onclick = () => {
+                    window.location.href = `attendance.php?course=${course}&week=${i}`;
+                };
+                weeksContainer.appendChild(weekDiv);
+            }
+        } else {
+            courseTitle.textContent = 'Unknown Course';
+            weeksContainer.innerHTML = '<p style="color: white; margin-top: 20px;">No course selected. <a href="course.html" style="color: var(--accent);">Go back to courses.</a></p>';
+        }
+    </script>
+</body>
+</html></content>
+<parameter name="filePath">c:\Users\HP\Desktop\EduCore\weeks.html

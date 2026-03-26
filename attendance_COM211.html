@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance - OBJECT ORIENTED PROJECTS COM211</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="navbar">
+        <a class="brand" href="./course.html"><span class="arrow">←</span>EduCore</a>
+        <h2>OBJECT ORIENTED PROJECTS - COM211</h2>
+    </div>
+    <main>
+        <h2 class='course-title'>OBJECT ORIENTED PROJECTS - COM211</h2>
+        <h3>Attendance List</h3>
+        <form id="attendanceForm">
+            <table>
+                <thead>
+                    <tr><th>Present</th><th>Name</th><th>ID</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><input type="radio" name="present" value="001" id="stu-001"></td>
+                        <td><label for="stu-001">Alice Johnson</label></td>
+                        <td>001</td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="present" value="002" id="stu-002"></td>
+                        <td><label for="stu-002">Bob Smith</label></td>
+                        <td>002</td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="present" value="003" id="stu-003"></td>
+                        <td><label for="stu-003">Charlie Brown</label></td>
+                        <td>003</td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="present" value="004" id="stu-004"></td>
+                        <td><label for="stu-004">Diana Prince</label></td>
+                        <td>004</td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="present" value="005" id="stu-005"></td>
+                        <td><label for="stu-005">Edward Norton</label></td>
+                        <td>005</td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="present" value="006" id="stu-006"></td>
+                        <td><label for="stu-006">Fiona Green</label></td>
+                        <td>006</td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="present" value="007" id="stu-007"></td>
+                        <td><label for="stu-007">George Lucas</label></td>
+                        <td>007</td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="present" value="008" id="stu-008"></td>
+                        <td><label for="stu-008">Hannah Montana</label></td>
+                        <td>008</td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="present" value="009" id="stu-009"></td>
+                        <td><label for="stu-009">Ian Fleming</label></td>
+                        <td>009</td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="present" value="010" id="stu-010"></td>
+                        <td><label for="stu-010">Julia Roberts</label></td>
+                        <td>010</td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="present" value="011" id="stu-011"></td>
+                        <td><label for="stu-011">Kevin Hart</label></td>
+                        <td>011</td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="present" value="012" id="stu-012"></td>
+                        <td><label for="stu-012">Laura Palmer</label></td>
+                        <td>012</td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="present" value="013" id="stu-013"></td>
+                        <td><label for="stu-013">Michael Jordan</label></td>
+                        <td>013</td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="present" value="014" id="stu-014"></td>
+                        <td><label for="stu-014">Nina Simone</label></td>
+                        <td>014</td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="present" value="015" id="stu-015"></td>
+                        <td><label for="stu-015">Oliver Twist</label></td>
+                        <td>015</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <button type="submit" class="btn">Submit Attendance</button>
+        </form>
+
+        <script>
+            document.getElementById('attendanceForm').addEventListener('submit', function (event) {
+                event.preventDefault();
+                const students = Array.from(this.querySelectorAll('input[name="present"]'))
+                    .filter(input => input.checked)
+                    .map(input => input.value);
+                alert('Attendance submitted for ' + students.length + ' student(s).');
+                this.reset();
+            });
+        </script>
+    </main>
+</body>
+</html>
+
+
+
